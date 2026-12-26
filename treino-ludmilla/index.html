@@ -882,15 +882,30 @@ function beep(freq, startIn, dur){
   osc.type = "sine";
   osc.frequency.value = freq;
   gain.gain.setValueAtTime(0.0001, t0);
-  gain.gain.exponentialRampToValueAtTime(0.5, t0 + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.9, t0 + 0.02);
   gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
   osc.connect(gain); gain.connect(audioCtx.destination);
   osc.start(t0); osc.stop(t0 + dur + 0.05);
 }
+var alarmInterval = null;
 function alarmSound(){
   ensureAudio();
   beep(880, 0, .28); beep(880, .38, .28); beep(1174, .76, .5);
   if(navigator.vibrate) navigator.vibrate([220,120,220,120,420]);
+}
+function startAlarm(){
+  stopAlarm();
+  alarmSound();
+  var cycles = 0;
+  alarmInterval = setInterval(function(){
+    cycles++;
+    if(cycles >= 18){ stopAlarm(); return; } /* repete por ~30s ou até tocar em OK */
+    alarmSound();
+  }, 1700);
+}
+function stopAlarm(){
+  if(alarmInterval) clearInterval(alarmInterval);
+  alarmInterval = null;
 }
 
 var timer = {interval:null, endAt:0, remaining:0, paused:false, alarming:false};
@@ -925,10 +940,11 @@ function tickTimer(){
     $("timerState").textContent = "Acabou o descanso! 💪";
     $("timerStop").textContent = "OK";
     $("timerBar").classList.add("alarm");
-    alarmSound();
+    startAlarm();
   }
 }
 function stopTimer(silent){
+  stopAlarm();
   if(timer.interval) clearInterval(timer.interval);
   timer.interval = null;
   timer.alarming = false;
