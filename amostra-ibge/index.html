@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amostra grátis — 15 questões IBGE Recenseador (Conhecimentos Técnicos)</title>
+<style>
+:root{--azul:#0b2a5b;--azul2:#123f7b;--amarelo:#f5c518;--verde:#1a7f37;--vermelho:#c0392b;--fundo:#eef2f7;--card:#fff;--texto:#17212b;--muted:#5b6b7c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto)}
+header{background:linear-gradient(135deg,var(--azul),var(--azul2));color:#fff;padding:22px 16px 18px;text-align:center}
+header h1{margin:0;font-size:23px;line-height:1.25}header .sub{color:var(--amarelo);font-weight:700;margin-top:5px}
+header p{margin:9px auto 0;max-width:740px;color:#dbe7f5;font-size:14px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:14px}
+.panel{background:var(--card);border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(11,42,91,.08);margin-bottom:14px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--muted)}
+.stats b{color:var(--texto)}
+.bar{height:12px;background:#dde5ee;border-radius:99px;overflow:hidden;margin-top:10px}
+.bar>div{height:100%;background:var(--azul2);width:0;transition:width .3s}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font-size:15px;font-weight:600;font-family:inherit}
+.btn{background:var(--azul);color:#fff}.btn2{background:#e3ebf5;color:var(--azul)}
+.filtros{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.filtros label{font-size:13px;color:var(--muted);display:block}
+.filtros select,.filtros input{width:100%;margin-top:4px;padding:10px;border:1px solid #c6d3e2;border-radius:10px;font-size:15px;background:#fff;color:var(--texto)}
+.busca{grid-column:1/-1}
+.card{background:var(--card);border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(11,42,91,.08);margin-bottom:14px}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.qnum{font-weight:800;color:var(--azul);font-size:18px}
+.badge{background:#e3ebf5;color:var(--azul);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+.enunc{font-size:17px;line-height:1.55;margin:10px 0 14px}
+.altrow{display:flex;gap:8px;align-items:stretch;margin-bottom:9px}
+.tesoura{flex:0 0 44px;background:#f2f5f9;color:var(--muted);border:1px solid #d7e0ec;font-size:17px;padding:0;border-radius:10px}
+.tesoura:disabled{opacity:.45;cursor:default}
+.alt{flex:1;text-align:left;background:#f8fafc;border:1.5px solid #d7e0ec;color:var(--texto);font-weight:500;line-height:1.45}
+.alt .letra{font-weight:800;color:var(--azul);margin-right:6px}
+.alt.eliminada{opacity:.45;text-decoration:line-through}
+.alt.correta{background:#e6f4ea;border-color:var(--verde)}
+.alt.errada{background:#fdecea;border-color:var(--vermelho)}
+.alt:disabled{cursor:default}
+.resultado{font-weight:800;margin:12px 0 6px}
+.resultado.ok{color:var(--verde)}.resultado.erro{color:var(--vermelho)}
+.expl{background:#fffbe6;border:1px solid #f0df9a;border-radius:10px;padding:12px 14px;line-height:1.55;font-size:15px}
+.expl b{color:var(--azul)}
+textarea{width:100%;min-height:170px;border:1px solid #c6d3e2;border-radius:10px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.5}
+.cta{background:linear-gradient(135deg,var(--azul),var(--azul2));color:#fff;border-radius:14px;padding:20px 16px;text-align:center;margin-bottom:14px}
+.cta h2{margin:0 0 8px;font-size:20px}.cta p{margin:6px auto;max-width:680px;color:#dbe7f5;line-height:1.55;font-size:15px}
+.cta .placeholder{display:inline-block;margin-top:10px;background:var(--amarelo);color:#17212b;font-weight:800;border-radius:10px;padding:12px 18px}
+.aviso{font-size:13px;color:var(--muted);line-height:1.55}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 26px;line-height:1.6}
+.oculto{display:none}
+@media(max-width:560px){.filtros{grid-template-columns:1fr}header h1{font-size:20px}.enunc{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+<h1>IBGE Recenseador — Censo Agro</h1>
+<div class="sub">Amostra grátis: 15 questões de Conhecimentos Técnicos</div>
+<p>Questões de treino no estilo da banca Cesgranrio, com caso de campo, gabarito comentado e tesoura para eliminar alternativas. Conhecimentos Técnicos são 30 das 60 questões da prova de 31/01/2027 — metade da nota.</p>
+</header>
+<div class="wrap">
+<section class="panel" aria-label="Progresso e filtros">
+<div class="stats" id="stats"></div>
+<div class="bar"><div id="barfill"></div></div>
+<div class="filtros">
+<label>Tema<select id="filtroTema"><option value="">Todos os temas</option></select></label>
+<label>Status<select id="filtroStatus">
+<option value="todas">Todas</option>
+<option value="nao">Não respondidas</option>
+<option value="erradas">Só as erradas</option>
+<option value="acertadas">Só as acertadas</option>
+</select></label>
+<label class="busca">Buscar por número, tema ou palavra do enunciado<input id="busca" type="search" placeholder="Ex.: CNEFE, setor, 7"></label>
+</div>
+<div class="btnrow">
+<button class="btn" id="btnContinuar" type="button">Continuar na primeira não respondida</button>
+<button class="btn2" id="btnRelatorio" type="button">Copiar relatório em texto</button>
+<button class="btn2" id="btnRecomecar" type="button">Recomeçar do zero</button>
+</div>
+<div id="painelRelatorio" class="oculto" style="margin-top:12px">
+<p class="aviso">Relatório em texto (selecione e copie se a cópia automática falhar). Questões não respondidas aparecem sem gabarito.</p>
+<textarea id="textoRelatorio" readonly></textarea>
+</div>
+</section>
+<main id="lista"></main>
+<section class="cta">
+<h2>Gostou do treino? A versão completa tem 260 questões</h2>
+<p>São 260 questões de Conhecimentos Técnicos no mesmo estilo, com gabarito comentado questão por questão, tesoura para eliminar alternativas, revisão dos erros e relatório em texto — para você chegar à prova de 31/01/2027 tendo treinado o conteúdo que vale metade da nota.</p>
+<a class="placeholder" href="https://pay.kiwify.com.br/bpocqHO" target="_blank" rel="noopener" style="text-decoration:none">Quero as 260 questões — R$ 19,90</a>
+</section>
+<section class="panel">
+<p class="aviso"><b>Aviso:</b> material independente de treino, com questões autorais elaboradas a partir do conteúdo programático do edital. Não é material oficial, não tem vínculo com o IBGE nem com a Fundação Cesgranrio e não garante aprovação. Confira sempre o edital e o material oficial publicados pela banca.</p>
+</section>
+</div>
+<footer>Abre em qualquer navegador, no celular ou no computador, sem precisar de internet.<br>O progresso fica salvo neste navegador e não sincroniza com outros aparelhos.</footer>
+<script>
+"use strict";
+const QUESTOES = [{"n": 1, "tema": "Estabelecimento agropecuário — enquadramento", "gab": "C", "enun": "Numa visita de campo, o recenseador encontra, dentro da área urbana, uma horta de cerca de 300 m². A família consome parte das hortaliças e vende o restante na feira do bairro toda semana. Diante dessa situação, a unidade deve ser tratada como", "alts": {"A": "não recenseável, porque estabelecimento agropecuário só existe em área rural e com área mínima definida para a atividade desenvolvida no local visitado.", "B": "recenseável apenas se a família tiver registro formal da atividade, pois a informalidade da venda na feira impede o enquadramento como unidade de produção.", "C": "recenseável, porque tamanho e localização não decidem o enquadramento, e há produção voltada ao sustento da família e também à venda do excedente.", "D": "não recenseável, porque o consumo pela própria família descaracteriza a produção, ainda que exista venda regular de parte das hortaliças colhidas.", "E": "recenseável somente pela parte vendida na feira, devendo a parcela consumida pela família ser desconsiderada no levantamento da produção da unidade."}, "expl": "O enquadramento não depende de tamanho, localização rural ou urbana, forma jurídica ou valor da produção. O que importa é existir unidade de produção agropecuária, florestal ou aquícola com objetivo de venda ou de subsistência. Aqui há os dois destinos, logo é recenseável por inteiro. A erra ao exigir área rural e mínima; B erra ao exigir formalidade; D erra porque consumo familiar é justamente subsistência; E erra porque não se recenseia só a fração comercializada."}, {"n": 2, "tema": "Lazer x produção de subsistência", "gab": "A", "enun": "Um morador mantém, no quintal de casa, algumas fruteiras que cultiva como passatempo nos fins de semana. A família compra praticamente todos os alimentos que consome e, quando sobra fruta, ele distribui entre vizinhos, sem vender. Essa unidade é", "alts": {"A": "não recenseável, porque a produção é exclusivamente de lazer e passatempo, sem atender às necessidades de sustento do produtor e de sua família.", "B": "recenseável como produção de subsistência, porque qualquer alimento colhido e consumido pela família caracteriza, por si só, esse tipo de produção.", "C": "recenseável como estabelecimento comercial, porque a distribuição gratuita do excedente entre vizinhos equivale, para o Censo, à comercialização da produção.", "D": "não recenseável apenas enquanto não houver venda, passando a ser recenseável se o morador vender uma única vez parte das frutas colhidas no quintal.", "E": "recenseável como produtor sem área, porque o quintal não é uma área de produção agropecuária e a colheita ocorre fora de um estabelecimento formal."}, "expl": "Produção de subsistência é a que atende às necessidades vitais do produtor e da família, ainda que uma parte possa ser vendida ou trocada. Produção só para lazer, passatempo ou deleite fica fora. B amplia demais o conceito de subsistência; C confunde doação com venda; D cria um critério de venda única que não é o decisivo — o decisivo é a finalidade; E erra porque produtor sem área é outra situação, ligada a quem produz sem deter área na data de referência."}, {"n": 3, "tema": "Locais excluídos do Censo Agro", "gab": "E", "enun": "Durante o percurso no setor, o recenseador passa por cinco locais com algum tipo de produção ou criação. Considerando as regras de enquadramento do Censo Agropecuário, Florestal e Aquícola, o local que deve ficar fora da coleta é", "alts": {"A": "o sítio de uma família que produz mandioca para o próprio consumo e vende o excedente da farinha para comerciantes da região onde está localizado.", "B": "o pesque-pague que mantém tanques próprios, onde os peixes são criados e engordados antes de serem pescados pelos clientes que frequentam o local.", "C": "a área de um apicultor que mantém colmeias em terra de terceiros e, na data de referência, já não ocupava mais o local onde produziu durante o ano.", "D": "o estabelecimento recém-formado, com pés novos ainda em idade não produtiva, que existia na data de referência, mas não teve colheita no período.", "E": "o hotel-fazenda que mantém horta e criação de animais apenas para atender aos hóspedes, enquadrado entre os locais de lazer excluídos da coleta."}, "expl": "Hotéis-fazenda e locais de lazer estão entre os locais automaticamente excluídos, assim como hortos e estações experimentais, conventos e igrejas, hospitais, asilos e orfanatos, escolas profissionalizantes, prisões e reformatórios. As demais alternativas descrevem unidades recenseáveis: produção familiar com venda de excedente (A), pesque-pague com criação e engorda (B), produtor sem área (C) e estabelecimento novo sem produção no período, mas existente na data de referência (D)."}, {"n": 4, "tema": "Data e período de referência", "gab": "B", "enun": "Um produtor vendeu todo o rebanho em novembro de 2026 e, no fim daquele ano, já não tinha animais na propriedade, embora tivesse produzido leite durante boa parte do ano. Ao coletar as informações, o recenseador deve considerar", "alts": {"A": "a situação existente em 31/12/2025 e os acontecimentos ocorridos entre 01/01/2025 e 31/12/2025, por serem essas as datas originalmente previstas para o levantamento.", "B": "a situação existente em 31/12/2026 e os acontecimentos ocorridos entre 01/01/2026 e 31/12/2026, que são, respectivamente, a data e o período de referência do Censo.", "C": "a situação existente no dia da entrevista em campo e os acontecimentos ocorridos nos doze meses imediatamente anteriores à visita do recenseador ao estabelecimento.", "D": "apenas a situação existente em 31/12/2026, desconsiderando a produção de leite obtida ao longo do ano, porque o rebanho já não existia na data de referência.", "E": "apenas os acontecimentos do ano de 2026, desconsiderando a situação do estabelecimento em 31/12/2026, porque a coleta só ocorrerá no ano seguinte ao período."}, "expl": "Data de referência é o momento ao qual certas informações se referem: 31/12/2026. Período de referência é o intervalo considerado: 01/01/2026 a 31/12/2026. Atenção à pegadinha: a versão inicial do material trazia 2025, mas houve retificação e valem as datas de 2026 — por isso A está errada. C troca as datas pela entrevista; D apaga a produção do período; E apaga a situação na data de referência. As duas referências são usadas, cada uma para o seu tipo de informação."}, {"n": 5, "tema": "Produtor sem área", "gab": "D", "enun": "Uma produtora arrendou uma área, plantou milho durante o período de referência e entregou a terra ao proprietário antes de 31/12/2026, mudando-se para a cidade. O recenseador consegue localizá-la e confirmar a produção obtida. Nesse caso, ele deve", "alts": {"A": "entrevistar o proprietário da terra como responsável por aquela produção, pois quem detém a área na data de referência responde por tudo o que nela foi produzido.", "B": "descartar a produção de milho do levantamento, porque a produtora já não estava na área arrendada quando chegou a data de referência estabelecida para o Censo.", "C": "registrar a produtora como se ainda ocupasse a área arrendada, mantendo o estabelecimento ativo no setor onde a terra está localizada atualmente no mapa.", "D": "coletar as informações da produção obtida no período, identificando a entrevistada, no questionário, na condição de produtora sem área na data de referência.", "E": "aguardar que a produtora volte a ocupar alguma área de produção para só então realizar a coleta, ainda que isso ocorra depois do encerramento do trabalho de campo."}, "expl": "É produtor sem área quem produziu em terra própria, arrendada, em comodato, parceria ou ocupada, mas na data de referência já não estava nessa terra — o mesmo vale para vazantes, roças itinerantes e beira de estrada. Localizado o produtor, coleta-se a produção do período e assinala-se essa condição no questionário. A troca o informante; B perde produção que deve entrar; C falseia a situação na data de referência; E adia uma coleta que deve ser feita."}, {"n": 6, "tema": "Pesque-pague e aquicultura", "gab": "B", "enun": "Ao visitar um pesque-pague, o recenseador descobre que o proprietário compra peixes já adultos de um fornecedor e os solta nos tanques apenas para os clientes pescarem, sem realizar criação nem engorda no local. Esse pesque-pague", "alts": {"A": "é estabelecimento agropecuário, porque a presença de tanques com peixes caracteriza atividade aquícola, independentemente da origem dos animais mantidos no local.", "B": "não é estabelecimento agropecuário, porque só há enquadramento quando no pesque-pague existe criação e engorda de peixes, e não apenas compra de peixes já criados.", "C": "é estabelecimento agropecuário apenas nos dias de maior movimento, quando a quantidade de clientes pescando justifica tratar o local como unidade de produção aquícola.", "D": "não é estabelecimento agropecuário enquanto os peixes forem comprados de fornecedor do mesmo município, passando a ser se vierem de município diferente daquele.", "E": "é estabelecimento agropecuário de forma parcial, devendo ser recenseada somente a parte dos tanques destinada aos clientes que pagam para pescar no local visitado."}, "expl": "O critério é a atividade realizada no local: pesque-pague com criação e engorda de peixes é estabelecimento agropecuário; se só compra peixes já criados, não é. A ignora esse critério; C inventa critério de movimento; D inventa critério de origem do fornecedor; E inventa enquadramento parcial, que não existe nessa regra."}, {"n": 7, "tema": "Setor censitário e limites", "gab": "A", "enun": "Seguindo o mapa do setor, o recenseador percebe que um estabelecimento bem visível da estrada ficou do outro lado da linha que delimita a sua área de trabalho, já no setor vizinho. A conduta adequada é", "alts": {"A": "respeitar os limites do seu setor, garantir a cobertura completa da área sob sua responsabilidade e tratar a divergência com o Agente Censitário Supervisor.", "B": "ampliar o perímetro do seu setor no mapa para incluir o estabelecimento visível, já que a facilidade de acesso justifica o ajuste do limite definido anteriormente.", "C": "coletar também o estabelecimento do setor vizinho para não precisar voltar àquela estrada, comunicando depois ao supervisor apenas se ele perguntar sobre o caso.", "D": "deixar de percorrer o trecho final do seu próprio setor, compensando o tempo gasto com o estabelecimento que estava fora dos limites da sua área de trabalho.", "E": "trocar de setor com o colega responsável pela área vizinha, sem registrar a troca, para que cada um colete apenas os estabelecimentos mais próximos da estrada."}, "expl": "O setor censitário é a menor área geográfica definida para a coleta e é a unidade territorial de trabalho do recenseador, que deve observar seus limites e percorrê-lo por completo, com apoio do supervisor. O perímetro não é redesenhado em campo por conveniência (B), não se invade o setor vizinho (C), não se abandona parte do próprio setor (D) e não se troca de área sem registro (E)."}, {"n": 8, "tema": "Lista prévia de endereços", "gab": "E", "enun": "No DMC, a lista prévia do setor traz endereços de levantamentos anteriores. Em campo, o recenseador encontra um estabelecimento novo que não consta da lista e percebe que outro endereço listado não existe mais no local. Ele deve", "alts": {"A": "visitar somente os endereços que já constam da lista prévia, pois é ela que define o universo de estabelecimentos a serem recenseados naquele setor censitário.", "B": "incluir o estabelecimento novo na lista sem visitá-lo, por já ter sido avistado da estrada, e manter o endereço inexistente para não alterar o cadastro original.", "C": "excluir toda a lista prévia e reconstruir o cadastro do setor apenas com os estabelecimentos encontrados durante o percurso, ignorando os registros anteriores.", "D": "visitar o estabelecimento novo apenas se sobrar tempo ao fim do setor, e manter na lista o endereço não encontrado, pois ele pode voltar a existir depois da coleta.", "E": "visitar todos os estabelecimentos do setor, mesmo os que não estão na lista, incluir o novo endereço e excluir, após verificação, o que não foi encontrado."}, "expl": "A lista prévia reúne endereços de pesquisas anteriores enriquecidos por registros administrativos, mas não limita a coleta: todos os estabelecimentos do setor devem ser visitados, estejam ou não na lista. Em campo, confirmam-se os endereços presentes, incluem-se os novos e excluem-se os não encontrados após verificação. A limita a coleta à lista; B dispensa visita e mantém erro; C joga fora a base de partida; D trata estabelecimento existente como opcional."}, {"n": 9, "tema": "DMC — dispositivo móvel de coleta", "gab": "D", "enun": "Antes de sair do posto censitário, o recenseador confere no DMC o mapa digital do setor, a lista de endereços e os questionários que aplicará em campo. Sobre esse equipamento, é correto afirmar que ele", "alts": {"A": "serve apenas para registrar as coordenadas geográficas dos estabelecimentos, enquanto mapa, lista de endereços e questionários continuam sendo trabalhados em papel.", "B": "substitui integralmente o mapa do setor, o descritivo, o mapa municipal estatístico e o manual, que deixam de ser instrumentos de trabalho do recenseador em campo.", "C": "é um aparelho de uso pessoal do recenseador, no qual ele pode instalar aplicativos próprios e guardar cópias das informações coletadas para consulta posterior.", "D": "é o tablet usado para registrar e armazenar as informações coletadas, reunindo o mapa digital do setor, a lista de endereços e os questionários da coleta.", "E": "funciona somente como câmera fotográfica do posto censitário, registrando imagens dos estabelecimentos para conferência posterior pela equipe de supervisão do setor."}, "expl": "O DMC é o tablet de registro e armazenamento da coleta, com mapa digital do setor, lista de endereços e questionários. A reduz o aparelho a um GPS; B erra porque mapa, descritivo, mapa municipal estatístico e manual continuam sendo instrumentos de trabalho; C fere o dever de guarda do equipamento e de sigilo das informações; E reduz o DMC a câmera."}, {"n": 10, "tema": "Endereço e padrão CNEFE", "gab": "C", "enun": "Numa área rural, o estabelecimento não tem endereço formal: os moradores o conhecem pelo nome da estrada vicinal e por uma referência local bem conhecida de quem passa pela região. Ao registrar esse endereço, o recenseador deve", "alts": {"A": "inventar um número para o imóvel seguindo a sequência das casas vizinhas, de modo que o registro fique completo e padronizado como os endereços da área urbana.", "B": "registrar apenas o CEP da localidade, dispensando qualquer outra informação, porque o código postal já é suficiente para individualizar aquela unidade no cadastro.", "C": "seguir o padrão do CNEFE, preferindo o endereço formal e, na ausência dele, usar referências locais reconhecidas que permitam individualizá-la e localizá-la.", "D": "registrar somente o nome do proprietário do estabelecimento, pois é por esse nome que os moradores da região identificam o local quando precisam chegar até ele.", "E": "deixar o campo de endereço em branco e confiar apenas nas coordenadas geográficas, que substituem qualquer descrição textual da localização da unidade visitada."}, "expl": "Endereço é o texto que identifica uma unidade dentro do município, registrado no padrão do Cadastro Nacional de Endereços para Fins Estatísticos (CNEFE): primeiro o endereço formal; sem ele, referências localmente reconhecidas que individualizem a unidade e permitam localizá-la depois. A inventa dado; B e E usam um único elemento insuficiente; D confunde pessoa com endereço."}, {"n": 11, "tema": "Modificador x complemento do endereço", "gab": "B", "enun": "Dois estabelecimentos funcionam no mesmo número de uma estrada, um na casa da frente e outro nos fundos, e o endereço de um deles é registrado como “Estrada da Serrinha, 4573 B — fundos”. Nesse registro, é correto afirmar que", "alts": {"A": "a letra B é o complemento do endereço, e a palavra fundos é o modificador, porque ela indica a posição da unidade em relação à frente do terreno ocupado.", "B": "a letra B é o modificador, associado à informação do número, e a palavra fundos é o complemento, que diferencia unidades com acesso pelo mesmo número.", "C": "tanto a letra B quanto a palavra fundos são modificadores, pois os dois elementos aparecem depois do número e servem para detalhar a localização da unidade.", "D": "tanto a letra B quanto a palavra fundos são complementos, pois os dois elementos apenas acrescentam informação ao número principal registrado para o endereço.", "E": "a letra B indica o setor censitário da unidade, e a palavra fundos indica o tipo do setor, informações que fazem parte do registro padronizado do endereço."}, "expl": "Modificador está ligado ao número e pode ser alfanumérico, como o B de 4573 B ou o KM de um endereço de rodovia. Complemento diferencia unidades que compartilham a mesma posição e o mesmo acesso pelo número — frente, fundos, casa, lote, gleba, sala, andar. A inverte os conceitos; C e D apagam a distinção; E confunde endereço com classificação do setor."}, {"n": 12, "tema": "Coordenadas geográficas — captura", "gab": "E", "enun": "Chegando a um estabelecimento que possui uma edificação onde funciona a administração dos trabalhos, o recenseador vai capturar as coordenadas geográficas da unidade com o equipamento de coleta. O ponto a ser capturado deve representar", "alts": {"A": "o centro geométrico da área total do estabelecimento, calculado a partir dos limites da propriedade, ainda que esse ponto fique no meio de uma lavoura distante.", "B": "o ponto mais alto do terreno do estabelecimento, por ser o local de onde se avista a maior parte da área produtiva e das edificações existentes na propriedade.", "C": "a residência do recenseador ou o posto censitário mais próximo, servindo como referência fixa para todas as unidades recenseadas naquele setor de coleta.", "D": "qualquer ponto dentro dos limites do município, desde que as coordenadas sejam registradas com precisão pelo equipamento utilizado durante o trabalho de campo.", "E": "o local de entrada da unidade; havendo sede, captura-se o ponto junto à porta da edificação administrativa, durante o trabalho de campo realizado no setor."}, "expl": "A coordenada marca por onde se entra na unidade; havendo sede, captura-se junto à porta da edificação administrativa. A troca acesso por centro geométrico; B troca por ponto de observação; C e D deslocam o ponto para fora da unidade, o que destruiria a utilidade do registro para localizar o estabelecimento depois."}, {"n": 13, "tema": "Equipe do posto — ACS e recenseador", "gab": "A", "enun": "No segundo dia de campo, uma recenseadora encontra uma situação de enquadramento que não sabe resolver e percebe que o percurso do setor está atrasado. Pela organização do trabalho no posto censitário, ela deve procurar, em primeiro lugar,", "alts": {"A": "o Agente Censitário Supervisor, que é o elo entre quem coleta as informações e quem gerencia o posto, e de quem ela recebe orientação e assistência permanente.", "B": "o Centro Nacional de Qualidade, que coordena nacionalmente a operação e atende diretamente cada recenseador sempre que surge uma dúvida durante o trabalho de campo.", "C": "outro recenseador do mesmo posto, combinando com ele a troca de setores, de modo que a situação duvidosa passe a ser resolvida por quem tiver mais experiência.", "D": "o produtor do estabelecimento visitado, pedindo que ele mesmo decida como a sua unidade deve ser enquadrada, já que conhece melhor do que ninguém a própria produção.", "E": "a prefeitura do município onde o setor está localizado, pois é o órgão responsável por orientar a coleta e resolver as pendências operacionais do posto censitário."}, "expl": "O recenseador trabalha sob supervisão do Agente Censitário Supervisor (ACS), de quem recebe informações, material, instrumentos, orientação técnica e assistência permanente, reportando-se a ele diante de qualquer dificuldade. O ACS é o elo entre a coleta e a gerência do posto. B pula a hierarquia; C resolve por troca informal; D entrega a decisão técnica ao informante; E atribui a operação à prefeitura."}, {"n": 14, "tema": "Sede e estabelecimento em dois municípios", "gab": "D", "enun": "Um estabelecimento tem a maior parte das terras no município vizinho, mas a edificação onde são administrados os trabalhos, localizada dentro da área do próprio estabelecimento, fica no município onde o recenseador está coletando. Nesse caso, o estabelecimento será recenseado", "alts": {"A": "no setor onde estiver a maior parte das suas terras, e toda a produção será computada no município vizinho, por concentrar a maior extensão da área produtiva.", "B": "em dois questionários separados, um para cada município, dividindo a produção entre eles na proporção das áreas localizadas em cada um dos dois territórios.", "C": "no município onde reside o produtor, ainda que a sede e as terras estejam em outros municípios, porque é a residência que define o local da entrevista censitária.", "D": "no setor em que fica a sede, computando toda a produção no município dela, ainda que a maior parte das terras esteja localizada no município vizinho, no Censo.", "E": "no setor que o recenseador alcançar primeiro durante o percurso, para evitar que o estabelecimento seja visitado duas vezes por equipes de municípios diferentes."}, "expl": "Sede é o local de administração dos trabalhos, desde que dentro da área do estabelecimento, muitas vezes a residência do produtor. Estabelecimento em mais de um setor ou município é recenseado no setor da sede, e a produção inteira é computada no município da sede; só sem sede é que vale o setor da maior parte das terras. A aplica a regra da ausência de sede; B fraciona o que é uma unidade só; C troca sede por residência; E troca critério técnico por ordem de chegada."}, {"n": 15, "tema": "Áreas não contínuas", "gab": "C", "enun": "Um produtor explora duas glebas separadas pela terra de outro produtor, ambas no mesmo município. As duas usam os mesmos trabalhadores e máquinas e são administradas por ele de forma única. Para o Censo, essas glebas formam", "alts": {"A": "dois estabelecimentos distintos, porque áreas separadas fisicamente nunca podem compor uma mesma unidade de produção, ainda que tenham o mesmo produtor responsável.", "B": "um único estabelecimento apenas por pertencerem ao mesmo produtor, sendo indiferentes o município, os recursos utilizados e a forma de administração das glebas.", "C": "um único estabelecimento de áreas não contínuas, porque estão no mesmo município, usam os mesmos recursos humanos e técnicos e têm uma única administração.", "D": "um único estabelecimento somente se as glebas forem vizinhas uma da outra, pois a continuidade física da área é condição indispensável para a unidade de produção.", "E": "dois estabelecimentos distintos, porque o uso compartilhado de trabalhadores e máquinas caracteriza parceria entre unidades, e não uma única unidade de produção."}, "expl": "Áreas não contínuas formam um só estabelecimento quando cumprem, ao mesmo tempo, quatro condições: mesmo município, mesmos recursos técnicos, mesmos recursos humanos e única administração. A e D negam a própria figura das áreas não contínuas; B reduz tudo a um critério só, quando as condições são cumulativas; E confunde compartilhamento interno de recursos com parceria entre unidades distintas."}];
+const CHAVE_PROGRESSO = "amostra_ibge15_progresso_v1";
+const CHAVE_ELIMINADAS = "amostra_ibge15_eliminadas_v1";
+function carregar(chave){ try{ return JSON.parse(localStorage.getItem(chave) || "{}"); }catch(e){ return {}; } }
+let respostas = carregar(CHAVE_PROGRESSO);
+let eliminadas = carregar(CHAVE_ELIMINADAS);
+const $ = id => document.getElementById(id);
+function salvar(){ localStorage.setItem(CHAVE_PROGRESSO, JSON.stringify(respostas)); localStorage.setItem(CHAVE_ELIMINADAS, JSON.stringify(eliminadas)); }
+function placar(){
+  let resp=0, acertos=0;
+  QUESTOES.forEach(q=>{ const r=respostas[q.n]; if(r){ resp++; if(r===q.gab) acertos++; } });
+  return {resp, acertos, erros: resp-acertos, total: QUESTOES.length};
+}
+function gerarRelatorio(){
+  const p = placar();
+  const pct = p.resp ? Math.round(100*p.acertos/p.resp) : 0;
+  const linhas = [
+    "Relatório — Amostra grátis IBGE Recenseador (15 questões de Conhecimentos Técnicos)",
+    "Respondidas: "+p.resp+"/"+p.total+" | Acertos: "+p.acertos+" | Erros: "+p.erros+" | Aproveitamento: "+pct+"%"
+  ];
+  const erradas = [];
+  QUESTOES.forEach(q=>{
+    const r = respostas[q.n];
+    if(!r){ linhas.push("⬜ Q"+q.n+" ["+q.tema+"] não respondida"); }
+    else if(r===q.gab){ linhas.push("✅ Q"+q.n+" ["+q.tema+"] minha resposta: "+r+" | gabarito: "+q.gab); }
+    else { linhas.push("❌ Q"+q.n+" ["+q.tema+"] minha resposta: "+r+" | gabarito: "+q.gab); erradas.push("Q"+q.n); }
+  });
+  linhas.push("Errei: " + (erradas.length ? erradas.join(", ") : "nenhuma"));
+  return linhas.join("\n");
+}
+function atualizarPainel(){
+  const p = placar();
+  const pct = p.resp ? Math.round(100*p.acertos/p.resp) : 0;
+  $("stats").innerHTML = "<span>Respondidas: <b>"+p.resp+"/"+p.total+"</b></span><span>Acertos: <b>"+p.acertos+"</b></span><span>Erros: <b>"+p.erros+"</b></span><span>Aproveitamento: <b>"+pct+"%</b></span>";
+  $("barfill").style.width = (100*p.resp/p.total) + "%";
+  if(!$("painelRelatorio").classList.contains("oculto")) $("textoRelatorio").value = gerarRelatorio();
+}
+function passaFiltro(q){
+  const tema = $("filtroTema").value, status = $("filtroStatus").value, busca = $("busca").value.trim().toLowerCase();
+  if(tema && q.tema !== tema) return false;
+  const r = respostas[q.n];
+  if(status==="nao" && r) return false;
+  if(status==="erradas" && !(r && r!==q.gab)) return false;
+  if(status==="acertadas" && !(r && r===q.gab)) return false;
+  if(busca){
+    const alvo = (q.n+" "+q.tema+" "+q.enun).toLowerCase();
+    if(!alvo.includes(busca)) return false;
+  }
+  return true;
+}
+function render(){
+  const lista = $("lista"); lista.innerHTML = "";
+  QUESTOES.filter(passaFiltro).forEach(q=>{
+    const r = respostas[q.n];
+    const card = document.createElement("article"); card.className="card"; card.id="q"+q.n;
+    let html = '<div class="qhead"><span class="qnum">Questão '+q.n+'</span><span class="badge">'+q.tema+'</span></div>';
+    html += '<p class="enunc">'+q.enun+'</p>';
+    ["A","B","C","D","E"].forEach(letra=>{
+      const elim = (eliminadas[q.n]||[]).includes(letra);
+      let cls = "alt" + (elim ? " eliminada" : "");
+      if(r){ if(letra===q.gab) cls += " correta"; else if(letra===r) cls += " errada"; }
+      html += '<div class="altrow">'
+        + '<button type="button" class="tesoura" data-tesoura="'+q.n+':'+letra+'" title="Eliminar/restaurar alternativa" aria-label="Eliminar ou restaurar alternativa '+letra+'"'+(r?" disabled":"")+'>✂</button>'
+        + '<button type="button" class="'+cls+'" data-responder="'+q.n+':'+letra+'"'+(r||elim?" disabled":"")+'><span class="letra">'+letra+')</span>'+q.alts[letra]+'</button>'
+        + '</div>';
+    });
+    if(r){
+      const ok = r===q.gab;
+      html += '<div class="resultado '+(ok?"ok":"erro")+'">'+(ok?"Você acertou.":"Você errou.")+" Gabarito: "+q.gab+"</div>";
+      html += '<div class="expl"><b>Explicação:</b> '+q.expl+'</div>';
+    }
+    card.innerHTML = html;
+    lista.appendChild(card);
+  });
+  if(!lista.children.length) lista.innerHTML = '<section class="panel">Nenhuma questão com esses filtros.</section>';
+  atualizarPainel();
+}
+document.addEventListener("click", ev=>{
+  const t = ev.target.closest("[data-tesoura],[data-responder]");
+  if(!t) return;
+  if(t.dataset.tesoura){
+    const [n, letra] = t.dataset.tesoura.split(":");
+    const arr = eliminadas[n] || [];
+    eliminadas[n] = arr.includes(letra) ? arr.filter(x=>x!==letra) : arr.concat(letra);
+    salvar(); render();
+  } else if(t.dataset.responder){
+    const [n, letra] = t.dataset.responder.split(":");
+    if(respostas[n]) return;
+    respostas[n] = letra;
+    salvar(); render();
+    const el = $("q"+n); if(el) el.scrollIntoView({behavior:"smooth", block:"center"});
+  }
+});
+["filtroTema","filtroStatus","busca"].forEach(id=> $(id).addEventListener("input", render));
+$("btnContinuar").addEventListener("click", ()=>{
+  $("filtroTema").value=""; $("filtroStatus").value="todas"; $("busca").value="";
+  render();
+  const prox = QUESTOES.find(q=>!respostas[q.n]);
+  if(prox){ const el=$("q"+prox.n); if(el) el.scrollIntoView({behavior:"smooth", block:"start"}); }
+  else alert("Você já respondeu as 15 questões da amostra.");
+});
+$("btnRecomecar").addEventListener("click", ()=>{
+  if(!confirm("Recomeçar do zero? Isso apaga suas respostas e alternativas eliminadas nesta amostra.")) return;
+  respostas = {}; eliminadas = {}; salvar(); render(); window.scrollTo({top:0, behavior:"smooth"});
+});
+$("btnRelatorio").addEventListener("click", async ()=>{
+  const texto = gerarRelatorio();
+  $("painelRelatorio").classList.remove("oculto");
+  $("textoRelatorio").value = texto;
+  try{ await navigator.clipboard.writeText(texto); alert("Relatório copiado. É só colar onde quiser."); }
+  catch(e){ $("textoRelatorio").focus(); $("textoRelatorio").select(); }
+});
+(function init(){
+  const sel = $("filtroTema");
+  [...new Set(QUESTOES.map(q=>q.tema))].forEach(tema=>{
+    const o=document.createElement("option"); o.value=tema; o.textContent=tema; sel.appendChild(o);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
